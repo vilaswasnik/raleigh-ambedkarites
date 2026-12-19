@@ -488,23 +488,39 @@
     padding:26px 28px; box-shadow:var(--shadow);
   }
   .kb-text-block > h3{font-size:1.35rem; color:var(--blue); margin-bottom:18px; line-height:1.35}
-  .kb-cols{display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px}
-  @media (max-width: 900px){ .kb-cols{grid-template-columns:1fr} }
-  .kb-col h4{
+  /* Knowledge base rows — each chant unit is one row: Pali | Marathi | English, top-aligned */
+  .kb-row{
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px 24px;
+    align-items:start; padding:13px 0; border-top:1px solid var(--line);
+  }
+  .kb-row:first-child{border-top:none; padding-top:0}
+  .kb-headrow + .kb-secrow{border-top:none; padding-top:14px}
+  .kb-cell{min-width:0}
+  .kb-headrow h4{
     font-family:"Outfit",sans-serif; font-size:.85rem; font-weight:700;
     letter-spacing:.12em; text-transform:uppercase; color:var(--gold);
-    margin:0 0 14px; padding-bottom:8px; border-bottom:1px solid var(--line);
+    margin:0; padding-bottom:8px; border-bottom:1px solid var(--line);
   }
-  .kb-col h5{
+  .kb-secrow h5{
     font-family:"Marcellus",Georgia,serif; font-size:1.15rem; font-weight:400;
-    color:var(--ink); margin:18px 0 8px;
+    color:var(--ink); margin:0;
   }
-  .kb-col h5:first-of-type{margin-top:0}
-  .kb-col p{color:var(--ink-soft); margin:0 0 8px; line-height:1.75}
-  .kb-col p:last-child{margin-bottom:0}
-  .kb-col .sadhu{font-weight:700; color:var(--ink); margin-top:12px}
+  .kb-cell p{color:var(--ink-soft); margin:0 0 8px; line-height:1.75; overflow-wrap:anywhere; hyphens:auto}
+  .kb-cell p:last-child{margin-bottom:0}
+  .kb-cell .sadhu{font-weight:700; color:var(--ink)}
+  @media (max-width: 900px){
+    .kb-row{grid-template-columns:1fr; gap:12px; padding:16px 0}
+    .kb-headrow{display:none}
+    .kb-headrow + .kb-secrow{border-top:1px solid var(--line); padding-top:16px}
+    .kb-secrow .kb-cell:nth-child(n+2){display:none}
+    .kb-cell:empty{display:none}
+    .kb-row:not(.kb-secrow) .kb-cell::before{
+      content:attr(data-l); display:block;
+      font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--gold); margin-bottom:3px;
+    }
+  }
   @media (max-width: 700px){
-    .kb-cols{grid-template-columns:1fr}
     .kb-text-block{padding:22px}
   }
   .kb-books{
@@ -963,103 +979,199 @@
     <div class="kb-texts">
       <article class="kb-text-block">
         <h3>वंदना व त्रिशरण — Vandana &amp; the Three Refuges</h3>
-        <div class="kb-cols">
-          <div class="kb-col" lang="pi">
-            <h4>पाली / Pali</h4>
-            <h5>वंदना</h5>
-            <p>अरहं सम्मासम्बुद्धो भगवा, बुद्धं-भगवन्तं अभिवादेमि ।</p>
-            <p>स्वाक्खातो भगवता धम्मो, धम्मं नमस्सामि ।</p>
-            <p>सुप्पटिपन्नो भगवतो सावकसंघो, संघं नमामि ।</p>
-            <p>नमो तस्स भगवतो अरहतो सम्मासम्बुद्धस्स ।</p>
-            <p>नमो तस्स भगवतो अरहतो सम्मासम्बुद्धस्स ।</p>
-            <p>नमो तस्स भगवतो अरहतो सम्मासम्बुद्धस्स ।</p>
-            <h5>सरणत्तयं</h5>
-            <p>बुद्धं सरणं गच्छामि ।</p>
-            <p>धम्मं सरणं गच्छामि ।</p>
-            <p>संघं सरणं गच्छामि ।</p>
-            <p>दुतियम्पि बुद्धं सरणं गच्छामि ।</p>
-            <p>दुतियम्पि धम्मं सरणं गच्छामि ।</p>
-            <p>दुतियम्पि संघं सरणं गच्छामि ।</p>
-            <p>ततियम्पि बुद्धं सरणं गच्छामि ।</p>
-            <p>ततियम्पि धम्मं सरणं गच्छामि ।</p>
-            <p>ततियम्पि संघं सरणं गच्छामि ।</p>
+        <div class="kb-rows">
+          <div class="kb-row kb-headrow">
+            <div class="kb-cell"><h4>पाली / Pali</h4></div>
+            <div class="kb-cell"><h4>अर्थ / Meaning (Marathi)</h4></div>
+            <div class="kb-cell"><h4>English Translation</h4></div>
           </div>
-          <div class="kb-col" lang="mr">
-            <h4>अर्थ / Meaning (Marathi)</h4>
-            <h5>वन्दना</h5>
-            <p>अर्हत (जीवनमुक्त) सम्यक् सम्बुद्ध (संपूर्ण जागृत) भगवान् अशा बुद्ध भगवन्तास मी अभिवादन करतो.</p>
-            <p>त्या भगवन्तांनी स्वतः उपदेशीलेल्या धम्मास मी नमस्कार करतो.</p>
-            <p>सुमार्गावर आरूढ झालेल्या भगवन्ताच्या श्रावक संघास मी नमन करतो. (प्रत्येक वेळी पंचांग प्रमाण करावा.)</p>
-            <p>त्या भगवान अर्हत सम्यक् सम्बुद्धास नमन असो.</p>
-            <p>त्या भगवान अर्हत सम्यक् सम्बुद्धास नमन असो.</p>
-            <p>त्या भगवान अर्हत सम्यक् सम्बुद्धास नमन असो.</p>
-            <h5>त्रिशरण (तीन शरणे)</h5>
-            <p>मी बुद्धाला शरण जातो. मी धम्माला शरण जातो. मी संघाला शरण जातो.</p>
-            <p>दुसऱ्यांदा मी बुद्धाला शरण जातो. दुसऱ्यांदा मी धम्माला शरण जातो. दुसऱ्यांदा मी संघाला शरण जातो.</p>
-            <p>तिसऱ्यांदा मी बुद्धाला शरण जातो. तिसऱ्यांदा मी धम्माला शरण जातो. तिसऱ्यांदा मी संघाला शरण जातो.</p>
+          <div class="kb-row kb-secrow">
+            <div class="kb-cell" lang="pi"><h5>वंदना</h5></div>
+            <div class="kb-cell" lang="mr"><h5>वन्दना</h5></div>
+            <div class="kb-cell" lang="en"><h5>Vandana</h5></div>
           </div>
-          <div class="kb-col" lang="en">
-            <h4>English Translation</h4>
-            <h5>Vandana</h5>
-            <p>The Arahant, the Fully Enlightened One, the Exalted One — I salute the Buddha, the Exalted One.</p>
-            <p>Well-expounded by the Exalted One is the Dhamma — I revere the Dhamma.</p>
-            <p>Well-practised is the Sangha of the Exalted One's disciples — I revere the Sangha.</p>
-            <p>Homage to the Exalted One, the Arahant, the Fully Enlightened One.</p>
-            <p>Homage to the Exalted One, the Arahant, the Fully Enlightened One.</p>
-            <p>Homage to the Exalted One, the Arahant, the Fully Enlightened One.</p>
-            <h5>The Three Refuges</h5>
-            <p>I go to the Buddha for refuge.</p>
-            <p>I go to the Dhamma for refuge.</p>
-            <p>I go to the Sangha for refuge.</p>
-            <p>For the second time, I go to the Buddha for refuge.</p>
-            <p>For the second time, I go to the Dhamma for refuge.</p>
-            <p>For the second time, I go to the Sangha for refuge.</p>
-            <p>For the third time, I go to the Buddha for refuge.</p>
-            <p>For the third time, I go to the Dhamma for refuge.</p>
-            <p>For the third time, I go to the Sangha for refuge.</p>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali"><p>अरहं सम्मासम्बुद्धो भगवा, बुद्धं-भगवन्तं अभिवादेमि ।</p></div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"><p>अर्हत (जीवनमुक्त) सम्यक् सम्बुद्ध (संपूर्ण जागृत) भगवान् अशा बुद्ध भगवन्तास मी अभिवादन करतो.</p></div>
+            <div class="kb-cell" lang="en" data-l="English"><p>The Arahant, the Fully Enlightened One, the Exalted One — I salute the Buddha, the Exalted One.</p></div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali"><p>स्वाक्खातो भगवता धम्मो, धम्मं नमस्सामि ।</p></div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"><p>त्या भगवन्तांनी स्वतः उपदेशीलेल्या धम्मास मी नमस्कार करतो.</p></div>
+            <div class="kb-cell" lang="en" data-l="English"><p>Well-expounded by the Exalted One is the Dhamma — I revere the Dhamma.</p></div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali"><p>सुप्पटिपन्नो भगवतो सावकसंघो, संघं नमामि ।</p></div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"><p>सुमार्गावर आरूढ झालेल्या भगवन्ताच्या श्रावक संघास मी नमन करतो. (प्रत्येक वेळी पंचांग प्रमाण करावा.)</p></div>
+            <div class="kb-cell" lang="en" data-l="English"><p>Well-practised is the Sangha of the Exalted One's disciples — I revere the Sangha.</p></div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali"><p>नमो तस्स भगवतो अरहतो सम्मासम्बुद्धस्स ।</p></div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"><p>त्या भगवान अर्हत सम्यक् सम्बुद्धास नमन असो.</p></div>
+            <div class="kb-cell" lang="en" data-l="English"><p>Homage to the Exalted One, the Arahant, the Fully Enlightened One.</p></div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali"><p>नमो तस्स भगवतो अरहतो सम्मासम्बुद्धस्स ।</p></div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"><p>त्या भगवान अर्हत सम्यक् सम्बुद्धास नमन असो.</p></div>
+            <div class="kb-cell" lang="en" data-l="English"><p>Homage to the Exalted One, the Arahant, the Fully Enlightened One.</p></div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali"><p>नमो तस्स भगवतो अरहतो सम्मासम्बुद्धस्स ।</p></div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"><p>त्या भगवान अर्हत सम्यक् सम्बुद्धास नमन असो.</p></div>
+            <div class="kb-cell" lang="en" data-l="English"><p>Homage to the Exalted One, the Arahant, the Fully Enlightened One.</p></div>
+          </div>
+          <div class="kb-row kb-secrow">
+            <div class="kb-cell" lang="pi"><h5>सरणत्तयं</h5></div>
+            <div class="kb-cell" lang="mr"><h5>त्रिशरण (तीन शरणे)</h5></div>
+            <div class="kb-cell" lang="en"><h5>The Three Refuges</h5></div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali">
+              <p>बुद्धं सरणं गच्छामि ।</p>
+              <p>धम्मं सरणं गच्छामि ।</p>
+              <p>संघं सरणं गच्छामि ।</p>
+            </div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"><p>मी बुद्धाला शरण जातो. मी धम्माला शरण जातो. मी संघाला शरण जातो.</p></div>
+            <div class="kb-cell" lang="en" data-l="English">
+              <p>I go to the Buddha for refuge.</p>
+              <p>I go to the Dhamma for refuge.</p>
+              <p>I go to the Sangha for refuge.</p>
+            </div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali">
+              <p>दुतियम्पि बुद्धं सरणं गच्छामि ।</p>
+              <p>दुतियम्पि धम्मं सरणं गच्छामि ।</p>
+              <p>दुतियम्पि संघं सरणं गच्छामि ।</p>
+            </div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"><p>दुसऱ्यांदा मी बुद्धाला शरण जातो. दुसऱ्यांदा मी धम्माला शरण जातो. दुसऱ्यांदा मी संघाला शरण जातो.</p></div>
+            <div class="kb-cell" lang="en" data-l="English">
+              <p>For the second time, I go to the Buddha for refuge.</p>
+              <p>For the second time, I go to the Dhamma for refuge.</p>
+              <p>For the second time, I go to the Sangha for refuge.</p>
+            </div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali">
+              <p>ततियम्पि बुद्धं सरणं गच्छामि ।</p>
+              <p>ततियम्पि धम्मं सरणं गच्छामि ।</p>
+              <p>ततियम्पि संघं सरणं गच्छामि ।</p>
+            </div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"><p>तिसऱ्यांदा मी बुद्धाला शरण जातो. तिसऱ्यांदा मी धम्माला शरण जातो. तिसऱ्यांदा मी संघाला शरण जातो.</p></div>
+            <div class="kb-cell" lang="en" data-l="English">
+              <p>For the third time, I go to the Buddha for refuge.</p>
+              <p>For the third time, I go to the Dhamma for refuge.</p>
+              <p>For the third time, I go to the Sangha for refuge.</p>
+            </div>
           </div>
         </div>
       </article>
 
       <article class="kb-text-block">
         <h3>पंचशील — Panchashila, the Five Precepts</h3>
-        <div class="kb-cols">
-          <div class="kb-col" lang="pi">
-            <h4>पाली / Pali</h4>
-            <h5>पञ्चसीलानि</h5>
-            <p>पाणातिपाता वेरमणि, सिक्खापदं समादियामि ।</p>
-            <p>अदिन्नादाना वेरमणि, सिक्खापदं समादियामि ।</p>
-            <p>कामेसु मिच्छाचारा वेरमणि, सिक्खापदं समादियामि ।</p>
-            <p>मुसावादा वेरमणि, सिक्खापदं समादियामि ।</p>
-            <p>सुरा-मेरय-मज्ज पमादट्ठाना वेरमणि, सिक्खापदं समादियामि ।</p>
-            <p class="sadhu">साधु ! साधु !! साधु !!!</p>
-            <h5>धम्मपद — ओवाद पातिमोक्ख</h5>
-            <p>सब्बपापस्स अकरणं, कुसलस्स उपसम्पदा ।</p>
-            <p>सचित्तपरियोदपनं, एतं बुद्धान सासनं ॥</p>
+        <div class="kb-rows">
+          <div class="kb-row kb-headrow">
+            <div class="kb-cell"><h4>पाली / Pali</h4></div>
+            <div class="kb-cell"><h4>अर्थ / Meaning (Marathi)</h4></div>
+            <div class="kb-cell"><h4>English Translation</h4></div>
           </div>
-          <div class="kb-col" lang="mr">
-            <h4>अर्थ / Meaning (Marathi)</h4>
-            <h5>पंचशील</h5>
-            <p>१) मी जीवहिंसेपासून अलिप्त राहण्याची शिकवण ग्रहण करतो.</p>
-            <p>२) मी चोरी करण्यापासून अलिप्त राहण्याची शिकवण ग्रहण करतो.</p>
-            <p>३) मी कामवासनेच्या दुराचारापासून अलिप्त राहण्याची शिकवण ग्रहण करतो.</p>
-            <p>४) मी खोटे बोलण्यापासून अलिप्त राहण्याची शिकवण ग्रहण करतो.</p>
-            <p>५) मी मद्य, तसेच इतर मादक पदार्थांच्या सेवनापासून अलिप्त राहण्याची शिकवण ग्रहण करतो.</p>
-            <h5>धम्मपद — ओवाद पातिमोक्ख</h5>
-            <p>सर्व पाप न करणे, कुशल कर्मे संपादन करणे ।</p>
-            <p>आपले चित्त शुद्ध करणे, हेच बुद्धांचे शासन ॥</p>
+          <div class="kb-row kb-secrow">
+            <div class="kb-cell" lang="pi"><h5>पञ्चसीलानि</h5></div>
+            <div class="kb-cell" lang="mr"><h5>पंचशील</h5></div>
+            <div class="kb-cell" lang="en"><h5>The Five Precepts</h5></div>
           </div>
-          <div class="kb-col" lang="en">
-            <h4>English Translation</h4>
-            <h5>The Five Precepts</h5>
-            <p>1) I undertake the training rule to abstain from taking life.</p>
-            <p>2) I undertake the training rule to abstain from taking what is not given.</p>
-            <p>3) I undertake the training rule to abstain from misconduct in sensual pleasures.</p>
-            <p>4) I undertake the training rule to abstain from false speech.</p>
-            <p>5) I undertake the training rule to abstain from liquor, spirits and intoxicants that cause heedlessness.</p>
-            <p class="sadhu">Well said! Well said!! Well said!!!</p>
-            <h5>Dhammapada — Ovada Patimokkha</h5>
-            <p>Not doing any evil, undertaking what is wholesome, purifying one's own mind — this is the teaching of the Buddhas.</p>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali"><p>पाणातिपाता वेरमणि, सिक्खापदं समादियामि ।</p></div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"><p>१) मी जीवहिंसेपासून अलिप्त राहण्याची शिकवण ग्रहण करतो.</p></div>
+            <div class="kb-cell" lang="en" data-l="English"><p>1) I undertake the training rule to abstain from taking life.</p></div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali"><p>अदिन्नादाना वेरमणि, सिक्खापदं समादियामि ।</p></div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"><p>२) मी चोरी करण्यापासून अलिप्त राहण्याची शिकवण ग्रहण करतो.</p></div>
+            <div class="kb-cell" lang="en" data-l="English"><p>2) I undertake the training rule to abstain from taking what is not given.</p></div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali"><p>कामेसु मिच्छाचारा वेरमणि, सिक्खापदं समादियामि ।</p></div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"><p>३) मी कामवासनेच्या दुराचारापासून अलिप्त राहण्याची शिकवण ग्रहण करतो.</p></div>
+            <div class="kb-cell" lang="en" data-l="English"><p>3) I undertake the training rule to abstain from misconduct in sensual pleasures.</p></div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali"><p>मुसावादा वेरमणि, सिक्खापदं समादियामि ।</p></div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"><p>४) मी खोटे बोलण्यापासून अलिप्त राहण्याची शिकवण ग्रहण करतो.</p></div>
+            <div class="kb-cell" lang="en" data-l="English"><p>4) I undertake the training rule to abstain from false speech.</p></div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali"><p>सुरा-मेरय-मज्ज पमादट्ठाना वेरमणि, सिक्खापदं समादियामि ।</p></div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"><p>५) मी मद्य, तसेच इतर मादक पदार्थांच्या सेवनापासून अलिप्त राहण्याची शिकवण ग्रहण करतो.</p></div>
+            <div class="kb-cell" lang="en" data-l="English"><p>5) I undertake the training rule to abstain from liquor, spirits and intoxicants that cause heedlessness.</p></div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali"><p class="sadhu">साधु ! साधु !! साधु !!!</p></div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi"></div>
+            <div class="kb-cell" lang="en" data-l="English"><p class="sadhu">Well said! Well said!! Well said!!!</p></div>
+          </div>
+          <div class="kb-row kb-secrow">
+            <div class="kb-cell" lang="pi"><h5>नत्थि मे सरणं वरं</h5></div>
+            <div class="kb-cell" lang="mr"><h5>नत्थि मे सरणं वरं</h5></div>
+            <div class="kb-cell" lang="en"><h5>Natthi Me Saranam Varam</h5></div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali">
+              <p>नत्थि मे सरणं अञ्ञं, बुद्धो मे सरणं वरं ।</p>
+              <p>एतेन सच्चवज्जेन, होतु मे जयमङ्गलं ॥</p>
+            </div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi">
+              <p>माझा अन्य कोणीही आश्रय नाही, बुद्ध हाच माझा श्रेष्ठ आश्रय आहे ।</p>
+              <p>या सत्यवचनाने मला जयमंगल होवो ॥</p>
+            </div>
+            <div class="kb-cell" lang="en" data-l="English">
+              <p>There is no other refuge for me; the Buddha is my supreme refuge.</p>
+              <p>By this utterance of truth, may victory and blessings be mine.</p>
+            </div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali">
+              <p>नत्थि मे सरणं अञ्ञं, धम्मो मे सरणं वरं ।</p>
+              <p>एतेन सच्चवज्जेन, होतु मे जयमङ्गलं ॥</p>
+            </div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi">
+              <p>माझा अन्य कोणीही आश्रय नाही, धम्म हाच माझा श्रेष्ठ आश्रय आहे ।</p>
+              <p>या सत्यवचनाने मला जयमंगल होवो ॥</p>
+            </div>
+            <div class="kb-cell" lang="en" data-l="English">
+              <p>There is no other refuge for me; the Dhamma is my supreme refuge.</p>
+              <p>By this utterance of truth, may victory and blessings be mine.</p>
+            </div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali">
+              <p>नत्थि मे सरणं अञ्ञं, सङ्घो मे सरणं वरं ।</p>
+              <p>एतेन सच्चवज्जेन, होतु मे जयमङ्गलं ॥</p>
+            </div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi">
+              <p>माझा अन्य कोणीही आश्रय नाही, संघ हाच माझा श्रेष्ठ आश्रय आहे ।</p>
+              <p>या सत्यवचनाने मला जयमंगल होवो ॥</p>
+            </div>
+            <div class="kb-cell" lang="en" data-l="English">
+              <p>There is no other refuge for me; the Sangha is my supreme refuge.</p>
+              <p>By this utterance of truth, may victory and blessings be mine.</p>
+            </div>
+          </div>
+          <div class="kb-row kb-secrow">
+            <div class="kb-cell" lang="pi"><h5>धम्मपद — ओवाद पातिमोक्ख</h5></div>
+            <div class="kb-cell" lang="mr"><h5>धम्मपद — ओवाद पातिमोक्ख</h5></div>
+            <div class="kb-cell" lang="en"><h5>Dhammapada — Ovada Patimokkha</h5></div>
+          </div>
+          <div class="kb-row">
+            <div class="kb-cell" lang="pi" data-l="पाली / Pali">
+              <p>सब्बपापस्स अकरणं, कुसलस्स उपसम्पदा ।</p>
+              <p>सचित्तपरियोदपनं, एतं बुद्धान सासनं ॥</p>
+            </div>
+            <div class="kb-cell" lang="mr" data-l="अर्थ / Marathi">
+              <p>सर्व पाप न करणे, कुशल कर्मे संपादन करणे ।</p>
+              <p>आपले चित्त शुद्ध करणे, हेच बुद्धांचे शासन ॥</p>
+            </div>
+            <div class="kb-cell" lang="en" data-l="English"><p>Not doing any evil, undertaking what is wholesome, purifying one's own mind — this is the teaching of the Buddhas.</p></div>
           </div>
         </div>
       </article>
