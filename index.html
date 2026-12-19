@@ -106,7 +106,7 @@
     background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
     overflow:hidden; box-shadow:var(--shadow);
   }
-  .pillar figure{margin:0; aspect-ratio:4/4.4; overflow:hidden; background:#0a1122}
+  .pillar figure{margin:0 auto; width:50%; aspect-ratio:4/4.4; overflow:hidden; background:#0a1122}
   .pillar figure img{width:100%; height:100%; object-fit:cover; object-position:top center}
   .pillar .body{padding:24px 26px 28px}
   .pillar h3{font-size:1.55rem; margin-bottom:2px}
@@ -439,13 +439,107 @@
     .event-head, .event-body{padding-left:22px; padding-right:22px}
   }
 </style>
+<style>
+  /* ============ Site header, contact & footer ============ */
+  section[id], header.hero[id]{scroll-margin-top:84px}
+
+  .site-header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,248,252,.92);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 2px 14px rgba(5,31,77,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    .site-header{background:rgba(7,14,31,.92); box-shadow:0 2px 14px rgba(0,0,0,.4)}
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px 22px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px;
+  }
+  .brand{
+    font-family:"Marcellus", Georgia, serif; font-size:1.28rem; line-height:1.2;
+    color:var(--ink); text-decoration:none; letter-spacing:.015em; white-space:nowrap;
+  }
+  .brand:hover{color:var(--blue-bright)}
+  .site-nav{display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px}
+  .site-nav a{
+    color:var(--ink-soft); text-decoration:none; font-weight:600; font-size:.95rem;
+    padding:7px 11px; border-radius:999px; min-height:2.25rem;
+    display:inline-flex; align-items:center;
+    transition:background .2s ease, color .2s ease;
+  }
+  .site-nav a:hover{background:var(--surface-2); color:var(--blue-bright)}
+  .site-nav a.nav-cta{background:var(--blue); color:#fff; margin-left:4px}
+  .site-nav a.nav-cta:hover{background:var(--blue-bright); color:#fff}
+  @media (prefers-color-scheme: dark){
+    .site-nav a.nav-cta{color:#0a1122}
+    .site-nav a.nav-cta:hover{color:#0a1122}
+  }
+  @media (max-width: 620px){
+    .header-inner{justify-content:center; text-align:center}
+    .site-nav{justify-content:center}
+  }
+
+  /* Contact */
+  .contact-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .contact-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 28px; box-shadow:var(--shadow);
+  }
+  .contact-card h3{font-size:1.25rem; margin-bottom:10px; color:var(--blue)}
+  .contact-card p{color:var(--ink-soft); margin:0; line-height:1.7; overflow-wrap:break-word}
+  @media (max-width: 900px){ .contact-grid{grid-template-columns:1fr} }
+
+  /* Footer */
+  footer.site{text-align:left; padding:52px 0 30px}
+  .footer-grid{
+    display:grid; grid-template-columns:1.6fr 1fr 1fr 1.2fr; gap:30px;
+    padding-bottom:30px; border-bottom:1px solid var(--line);
+  }
+  .footer-brand p{margin:0; font-size:.95rem; line-height:1.65}
+  footer.site .big{margin-bottom:10px}
+  footer.site .big::before{margin:0 0 12px}
+  .footer-col h3{font-size:1.05rem; color:var(--ink); margin-bottom:12px}
+  .footer-col ul{list-style:none; margin:0; padding:0}
+  .footer-col li{margin-bottom:8px; font-size:.95rem}
+  .footer-col a{color:var(--ink-soft); text-decoration:none}
+  .footer-col a:hover{color:var(--blue-bright); text-decoration:underline}
+  .footer-bottom{
+    display:flex; flex-wrap:wrap; gap:4px 28px; justify-content:space-between;
+    padding-top:20px;
+  }
+  .footer-bottom p{margin:0}
+  @media (max-width: 900px){ .footer-grid{grid-template-columns:1fr 1fr} }
+  @media (max-width: 560px){ .footer-grid{grid-template-columns:1fr} }
+
+  @media print{
+    .site-header{display:none !important}
+  }
+</style>
 </head>
 <body>
 
 <div class="flagstripe" aria-hidden="true"><span class="b"></span><span class="y"></span><span class="r"></span><span class="w"></span><span class="o"></span></div>
 
+<!-- ================= SITE HEADER ================= -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">Raleigh Ambedkarites</a>
+    <nav class="site-nav" aria-label="Site sections">
+      <a href="#pillars">Two Pillars</a>
+      <a href="#ideology">Ideology</a>
+      <a href="#events">Events</a>
+      <a href="#learn">Learn</a>
+      <a href="#days">Days We Mark</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
 <!-- ================= HERO ================= -->
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap hero-inner">
     <span class="jai">Jai Bhim · Namo Buddhaya</span>
     <h1>Raleigh Ambedkarites</h1>
@@ -472,7 +566,7 @@
 <main class="wrap">
 
   <!-- ================= TWO PILLARS ================= -->
-  <section aria-labelledby="pillars-h">
+  <section id="pillars" aria-labelledby="pillars-h">
     <div class="sec-head">
       <div class="rule"></div>
       <h2 id="pillars-h">Two pillars, one path</h2>
@@ -701,7 +795,7 @@
   </section>
 
   <!-- ================= DAYS WE MARK ================= -->
-  <section aria-labelledby="days-h">
+  <section id="days" aria-labelledby="days-h">
     <div class="sec-head">
       <div class="rule"></div>
       <h2 id="days-h">Days we mark together</h2>
@@ -733,7 +827,7 @@
   </section>
 
   <!-- ================= ABOUT ================= -->
-  <section aria-labelledby="about-h" style="padding-bottom:64px">
+  <section id="about" aria-labelledby="about-h">
     <div class="about">
       <div>
         <h2 id="about-h">About Raleigh Ambedkarites</h2>
@@ -768,14 +862,88 @@
     </div>
   </section>
 
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" aria-labelledby="contact-h" style="padding-bottom:64px">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2 id="contact-h">Contact us</h2>
+      <p>New families are welcome at every gathering — come, take the Three Refuges with us, read the Dhamma, and share the meal. Here is how to find the community.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Where we gather</h3>
+        <p>
+          Raleigh, North Carolina — and across the Triangle: Cary, Morrisville, Apex,
+          Durham and Chapel Hill. Gatherings are held in members' homes and community
+          halls on the days we mark together.
+        </p>
+      </div>
+      <div class="contact-card">
+        <h3>On the web</h3>
+        <p>
+          This site lives at
+          <a href="https://vilaswasnik.github.io/raleigh-ambedkarites/">vilaswasnik.github.io/raleigh-ambedkarites</a>,
+          and our planned home on the web is <strong>raleighambedkarites.com</strong>.
+        </p>
+      </div>
+      <div class="contact-card">
+        <h3>Contribute &amp; suggest</h3>
+        <p>
+          The site, event folders and knowledge base are kept in our public repository:
+          <a href="https://github.com/vilaswasnik/raleigh-ambedkarites">github.com/vilaswasnik/raleigh-ambedkarites</a>.
+          Event photos, readings and corrections are welcome there.
+        </p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <div class="flagstripe" aria-hidden="true"><span class="b"></span><span class="y"></span><span class="r"></span><span class="w"></span><span class="o"></span></div>
 <footer class="site">
   <div class="wrap">
-    <p class="big">Jai Bhim · Namo Buddhaya</p>
-    <p>Raleigh Ambedkarites — Raleigh, North Carolina · Our planned home on the web: raleighambedkarites.com</p>
-    <p>“Cultivation of mind should be the ultimate aim of human existence.” — Dr. B. R. Ambedkar</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="big">Jai Bhim · Namo Buddhaya</p>
+        <p>
+          Raleigh Ambedkarites — a community in Raleigh, North Carolina, following the
+          Buddha Dhamma as Babasaheb Ambedkar taught it in <em>The Buddha and His Dhamma</em>:
+          liberty, equality and fraternity for all.
+        </p>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#pillars">Two Pillars</a></li>
+          <li><a href="#ideology">Our Ideology</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#learn">Learn the Dhamma</a></li>
+          <li><a href="#days">Days We Mark</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Community">
+        <h3>Community</h3>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="https://github.com/vilaswasnik/raleigh-ambedkarites">GitHub Repository</a></li>
+          <li><a href="https://vilaswasnik.github.io/raleigh-ambedkarites/">Live Website</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li>Raleigh &amp; the Triangle, North Carolina</li>
+          <li>Gatherings in members' homes &amp; community halls</li>
+          <li>Planned domain: raleighambedkarites.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Raleigh Ambedkarites · Raleigh, North Carolina</p>
+      <p>“Cultivation of mind should be the ultimate aim of human existence.” — Dr. B. R. Ambedkar</p>
+    </div>
   </div>
 </footer>
 
