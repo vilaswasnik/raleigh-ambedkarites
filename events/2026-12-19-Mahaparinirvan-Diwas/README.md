@@ -10,4 +10,6 @@ Programme:
 - Recollection of Babasaheb's life and work
 - Sharing of merit and a community meal
 
-Photos and files from the day are collected in this folder.
+Do not publish identifiable attendee photos, videos, or other identifying media from this
+event without prior written permission from everyone shown or heard. A parent or legal
+guardian must give permission before identifiable media of a minor is published.
