@@ -1,8 +1,8 @@
-# Free Books & Reading — Knowledge Base
+# Online Books & Reading — Knowledge Base
 
-All of these are free and legal to read online. Babasaheb's own writings are
-published free by the Government of India; the sutta libraries are maintained
-by scholars and monasteries for free distribution.
+These links point to online editions and libraries. Free access to read does not
+necessarily grant permission to copy, redistribute, or republish a work. Check each
+source's terms before reusing its text or images.
 
 ## Babasaheb Dr. B. R. Ambedkar — his own books
 
@@ -23,7 +23,7 @@ by scholars and monasteries for free distribution.
 - **Prabuddha Pathak — Resources** — a guided index to the official, academic and community sources above:
   https://prabuddhapathak.com/resources/
 
-## The Buddha's suttas — free libraries
+## The Buddha's suttas — online libraries
 
 - **SuttaCentral** — the early Buddhist texts in Pali and many languages, with modern English translations:
   https://suttacentral.net
@@ -35,4 +35,4 @@ by scholars and monasteries for free distribution.
 Key suttas our community reads: Mangala Sutta (blessings), Metta Sutta (loving-kindness),
 Ratana Sutta (the Three Jewels), Dhammacakkappavattana Sutta (the first sermon),
 Sigalovada Sutta (the layperson's code), Mahaparinibbana Sutta (the Buddha's last days).
-All are free on SuttaCentral and Access to Insight.
+Availability and reuse terms vary; check each source.
